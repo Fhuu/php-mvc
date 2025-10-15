@@ -6,7 +6,13 @@ require_once __DIR__.'/injector.php';
 use App\Service\Service;
 use App\Controller\Controller;
 use App\Router;
+use App\Database\Database;
+use Dotenv\Dotenv;
 
+$dotenv = Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+$database = Database::getInstance();
 $router = Router::getInstance();
 // $service = make(Service::class);
 
