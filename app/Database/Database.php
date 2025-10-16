@@ -4,10 +4,10 @@ declare(strict_types=1);
 namespace App\Database;
 
 use PDO;
+use ISingleton;
 
-class Database {
+class Database implements ISingleton{
 
-    public static ?Database $instance = null;
     private ?PDO $pdo = null;
 
     public function __construct() {
@@ -25,13 +25,27 @@ class Database {
         }
     }
 
-    public static function getInstance() : Database {
-        if(!isset(self::$instance)) {
-            self::$instance = make(Database::class);
+    public function exec(string $query) {
+        try {
+            $this->pdo->exec($query);
+        } catch(Exception $e) {
+            echo $e->getMessage();
         }
-
-        return self::$instance;
     }
 
+    public function execSQLInjectionSafe(string $query, array $data) {
+        try {
+            $this->pdo->prepare($query);
+            
+            foreach($data as $key => $value) {
+                $this->pdo->withBinding($key, $value);
+            }
+
+            $this->pdo->execute();
+
+        } catch(Exception $e) {
+            echo $e->getMessage();
+        }
+    }
 
 }
