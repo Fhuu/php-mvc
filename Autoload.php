@@ -9,7 +9,7 @@ $prefixes = [
 ];
 
 spl_autoload_register(function($class) {
-    echo 'Requiring class '. $class.PHP_EOL;
+    error_log('Requiring class '. $class.PHP_EOL);
     global $prefixes;
 
     try {
@@ -21,9 +21,9 @@ spl_autoload_register(function($class) {
             }
         }
 
-        echo 'requiring '.$pathname.PHP_EOL;
+        error_log('requiring '.$pathname.PHP_EOL);
         require_once $pathname;
     } catch(Exception $e) {
-        echo 'ERROR resolving class '. $class.PHP_EOL. 'Error: '. $e.PHP_EOL;
+        error_log('ERROR resolving class '. $class.PHP_EOL. 'Error: '. $e.PHP_EOL);
     }
 });
